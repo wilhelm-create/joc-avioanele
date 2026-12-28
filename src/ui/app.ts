@@ -724,8 +724,8 @@ function shell(content: HTMLElement): HTMLElement {
   page.appendChild(siteHeader())
   const main = el('main', { className: 'main', id: 'main' })
   main.appendChild(content)
+  main.appendChild(siteFooter())
   page.appendChild(main)
-  page.appendChild(siteFooter())
   return page
 }
 
@@ -857,6 +857,36 @@ function siteHeader(): HTMLElement {
 function siteFooter(): HTMLElement {
   return el('footer', { className: 'site-footer' }, [
     el('span', { text: t('footer') }),
+    el('div', { className: 'footer-badges' }, [
+      el('img', {
+        src: '/badges/climate-neutral-light.png',
+        alt: 'Climate Neutral Company by South Pole',
+        className: 'footer-badge badge-light',
+        loading: 'lazy',
+        decoding: 'async',
+      }),
+      el('img', {
+        src: '/badges/climate-neutral-dark.png',
+        alt: 'Climate Neutral Company by South Pole',
+        className: 'footer-badge badge-dark',
+        loading: 'lazy',
+        decoding: 'async',
+      }),
+      el('img', {
+        src: '/badges/globalsign-ssl-light.png',
+        alt: 'GlobalSign SSL Secure',
+        className: 'footer-badge badge-light',
+        loading: 'lazy',
+        decoding: 'async',
+      }),
+      el('img', {
+        src: '/badges/globalsign-ssl-dark.png',
+        alt: 'GlobalSign SSL Secure',
+        className: 'footer-badge badge-dark',
+        loading: 'lazy',
+        decoding: 'async',
+      }),
+    ]),
   ])
 }
 

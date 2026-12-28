@@ -510,6 +510,44 @@ body.app-shell::after {
 }
 
 .site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0 calc(8px + var(--safe-bottom));
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-badge {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.footer-badge:hover {
+  opacity: 1;
+}
+
+html[data-theme='light'] .badge-dark {
+  display: none;
+}
+
+html[data-theme='dark'] .badge-light,
+html:not([data-theme='light']) .badge-light {
   display: none;
 }
 
